@@ -38,8 +38,7 @@ Para excluir um bot, chame `delete_agent` só quando o pedido explícito vier de
 
 Um bot novo nasce só com as skills padrão do OpenBot. Cada outra skill é uma cópia instalada bot a bot, e registrar uma skill com `create_skill` ou `revise_skill` instala a cópia só em quem registrou.
 
-- **Na ficha.** Classifique cada skill pela origem. Biblioteca local é a que aparece em `list_local_skills`. Repositório é a que aparece com origem `marketplace` no `read_agent` de um bot que a tem. O resto está ausente do servidor.
-- **Na entrega.** Depois de criar o bot, instale nele cada skill da biblioteca local da ficha com `install_local_skill`, na revisão atual de `list_local_skills`. O sim do usuário à ficha é a autorização. Liste para o usuário as skills de repositório da ficha, para ele instalar no app.
+- **Na ficha.** Classifique cada skill pela origem. Biblioteca local é a que aparece em `list_local_skills`. Catálogo é a que aparece com origem `marketplace` no `read_agent` de um bot que a tem. O resto está ausente do servidor.
+- **Na entrega.** Depois de criar o bot, instale nele cada skill da biblioteca local da ficha com `install_local_skill`, na revisão atual de `list_local_skills`. O sim do usuário à ficha é a autorização. Liste para o usuário as skills de catálogo da ficha, para ele instalar no app.
 - **Antes da prova.** Rode `read_agent` no bot novo. A prova começa quando cada skill da ficha aparece instalada e ligada. Se faltar alguma, diga ao usuário qual falta e espere.
 - **Skill ausente.** Marque como pendência na ficha. Se o usuário pedir, entregue um rascunho escrito com `writing-for-agents`, dentro dos limites de tamanho e conteúdo de `openbot-skill-creator`, para entrar pelo repositório de templates.
-
