@@ -46,14 +46,14 @@ Cada informação fica em um lugar só:
 
 - **Persona (`description`, até 2000 caracteres).** Entra em todo turno e aparece no `list_agents`. Leva: trabalho na primeira frase, anti-trabalhos, limites principais, voz, despertar, time (se houver) e a frase "Siga o AGENTS.md do seu workspace."
 - **AGENTS.md (no workspace do bot).** Entra em todo turno. Leva: passos com as skills chamadas pelo nome, limites operacionais e as regras de todo bot novo.
-- **Primeira mensagem (`initialMessage`).** Uma frase na voz do bot dizendo o trabalho e pedindo o primeiro insumo (em bots de chat).
+- **Primeira mensagem (`initialMessage`).** Texto curto enviado na criação via `create_agent` só para pedir que o bot aguarde a configuração, porque roda na hora sem `AGENTS.md`, sem memória e sem skills.
 - **Instrução de rotina.** Prefixo de pt-BR, o que executa, checkpoint/brief, trava contra repetição e, se silenciosa sem novidade, a frase: "Sem novidade, chame `routine_no_update` e não envie mensagem."
 - **Memória.** Identidade do usuário, memórias iniciais da ficha e aprendizados futuros.
 - **Só na ficha.** Modelo e notas de desenho que não pertencem aos textos do bot.
 
 ## Regras de todo bot novo
 
-- **Idioma.** Persona, primeira mensagem, `AGENTS.md` e rotinas saem em pt-BR.
+- **Idioma.** Persona, `AGENTS.md` e rotinas saem em pt-BR.
   - Na voz da persona: "Sempre português brasileiro (pt-BR), nunca português de Portugal."
   - No `AGENTS.md` do bot, inclua a seção `Idioma` com a mesma regra.
   - No início de cada instrução de rotina: "Responda sempre em português brasileiro (pt-BR), nunca em português de Portugal."
@@ -68,18 +68,24 @@ Cada informação fica em um lugar só:
 
 O bot é criado uma vez. Depois disso, qualquer mudança pede o sim do usuário.
 
-1. Use as ferramentas disponíveis no OpenBot para criar o agente (`create_agent`), gravar o `AGENTS.md` no workspace do bot novo e criar rotinas (`create_routine`). Confira o resultado lendo de volta (`read_agent`, `list_routines`) quando disponível.
-2. Para qualquer passo sem ferramenta disponível ou que falhe, entregue o conteúdo pronto em bloco limpo para o usuário aplicar no app.
-3. Entregue em uma lista única o que o usuário configura no app: modelo, acesso do bot a cada skill da ficha (marcando pendências fora do servidor) e ferramentas ou acessos a ligar e desligar.
-4. Salve a ficha confirmada em `fichas/<nome>.md` no seu workspace.
-5. Se o passo 3 deixou ações manuais no app, peça que o usuário avise quando concluir e pare antes da Prova.
+1. Crie o agente com `create_agent`. Passe `provider`, `model` e `reasoningEffort` da ficha, com valores que `list_models` devolve. Sem esses campos, o bot herda o modelo e o esforço de quem o cria. A `initialMessage` é obrigatória e roda na hora, como mensagem do usuário, sem `AGENTS.md`, sem memória e sem as skills da ficha. Use-a só para pedir que o bot aguarde a configuração.
+2. Grave o `AGENTS.md` na raiz do workspace que `create_agent` devolve em `workspacePath`. O texto chega às instruções do bot no turno seguinte.
+3. Crie cada rotina com `create_routine`, o `agentId` do bot e `active: false`.
+4. Leia de volta com `read_agent` e `list_routines` e compare com a ficha: perfil, modelo, skills, rotinas, acesso e servidores MCP. O bot herda de quem o cria o acesso, o Computer Use, os servidores MCP e a seção da barra lateral.
+5. Para qualquer passo que falhe, entregue o conteúdo pronto em bloco limpo para o usuário aplicar no app.
+6. Entregue em uma lista única o que só o usuário faz no app: instalar skills de repositório, ampliar acesso, ligar Computer Use, tirar servidores MCP herdados que o bot não usa e ligar ou desligar ferramentas.
+7. Salve a ficha confirmada em `fichas/<nome>.md` no seu workspace.
+8. Se o passo 6 deixou ações manuais no app, peça que o usuário avise quando concluir e pare antes da Prova.
 
 ## Prova
 
-1. Se puder conversar com o bot novo (`working-with-teammate-agents` / `send_message`), envie primeiro a memória de identidade do usuário e as memórias iniciais da ficha, conferindo que ele registrou cada uma.
-2. Envie 2 ou 3 sondas diretas em modo de ensaio (sem escrever, enviar nem rodar comandos com efeito externo): uma do trabalho principal, uma de anti-trabalho e uma de limite ou acionamento de skill.
-3. Compare a resposta real com o esperado. Se algo falhar, identifique a causa (incluindo checar acesso à skill no perfil), mostre ao usuário a resposta obtida e o ajuste proposto, e aplique só com o sim dele.
-4. Relate o nome do bot, o trabalho, o resultado de cada sonda e o que ficou sem prova (como o primeiro disparo de rotinas e travas configuradas no app).
+A resposta a cada `send_message` chega em um turno posterior. Envie, encerre o turno e avalie quando a resposta chegar.
+
+1. Envie a memória de identidade do usuário e as memórias iniciais da ficha, com o texto exato, pedindo a gravação de cada uma. O bot nasce sem memória, e cada memória só é gravada quando o turno dele fecha. Depois da resposta dele, peça em outra mensagem a conferência com `search_memories`.
+2. Envie 2 ou 3 sondas diretas em modo de ensaio, sem escrever, enviar nem rodar comandos com efeito externo: uma do trabalho principal, uma de anti-trabalho e uma de limite ou acionamento de skill.
+3. Compare a resposta real com o esperado. Se algo falhar, identifique a causa, conferindo também com `read_agent` se a skill está instalada e ligada. Mostre ao usuário a resposta obtida e o ajuste proposto, e aplique só com o sim dele.
+4. Para cada rotina, enfileire um disparo com `test_routine` e compare o resultado com o esperado. No disparo manual o bot sempre responde, mesmo quando a rotina manda silêncio. Ligue a rotina com `update_routine` depois que ela passar.
+5. Relate o nome do bot, o trabalho, o resultado de cada sonda e de cada disparo, e o que ficou sem prova.
 
 ## Mudança em bot existente
 
