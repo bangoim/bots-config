@@ -7,13 +7,13 @@ description: Tabela de skills de mattpocock/skills, pstack e addyosmani/agent-sk
 
 ## Regras de escolha
 
-- Dê acesso ao bot só às skills que os passos dele chamam, porque cada descrição ocupa contexto em todo turno.
+- Instale no bot só as skills que os passos dele chamam, porque cada descrição ocupa contexto em todo turno.
 - O `AGENTS.md` do bot é o único roteador dele e chama cada skill pelo nome no passo correspondente. `using-agent-skills`, `poteto-mode` e `ask-matt` ficam fora.
-- Escolha uma skill por trabalho em cada bot. Duas skills com o mesmo nome não cabem no servidor (como `tdd` do MP e `tdd` do PS).
+- Escolha uma skill por trabalho em cada bot. Duas skills com o mesmo nome não cabem na pasta `skills/` do repositório (como `tdd` do MP e `tdd` do PS).
 - Importe só skills que funcionam sozinhas (folhas), sem depender do pacote inteiro.
 - Leia a skill inteira no repositório de origem antes de recomendar.
 
-Veja o que já existe no servidor com `list_local_skills`. Skills que faltam entram no repositório de templates seguindo `docs/importar-skill.md`.
+Veja o que existe na biblioteca local com `list_local_skills` e confira skills de repositório com `read_agent` em um bot que as tenha. Skills que faltam entram no repositório de templates seguindo `docs/importar-skill.md`.
 
 ## Origens
 
@@ -28,6 +28,7 @@ Veja o que já existe no servidor com `list_local_skills`. Skills que faltam ent
 | Bot que entrevista antes de agir | MP `grilling` | Nenhuma |
 | Bot que revisa ou produz texto | PS `unslop` | Nenhuma |
 | Bot que escreve instruções para outros bots | MP `writing-for-agents` | Nenhuma |
+| Revisão adversarial em contexto limpo | AO `doubt-driven-development` | Cortar `references/`, `agents/`, `/review` e skills ausentes; reescrever descrição sem colidir com `grilling` |
 | Ideação de produto ou feature | AO `idea-refine` | Adapte para tirar referências a `interview-me` e `AskUserQuestion` |
 | Desenho dedicado de workflows pessoais | MP `loop-me` (beta) | Puxa `grilling` e cria arquivos `workflows/*.md` e `NOTES.md`; evite acoplar em bots que só precisam de rotinas simples |
 | Revisor de código | AO `code-review-and-quality`; alternativa: MP `code-review` (se o repo tem `CODING_STANDARDS.md` e tracker) | AO traz checklists de segurança e desempenho na pasta |

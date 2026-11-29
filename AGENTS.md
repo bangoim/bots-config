@@ -17,12 +17,12 @@ Daqui não há acesso ao OpenBot. Tudo o que depende do ambiente vivo precisa de
 
 ## Modelo de skills no OpenBot
 
-Cada skill é instalada uma única vez no servidor, a partir de `skills/` neste repositório. O usuário escolhe quais bots têm acesso a cada skill, e o OpenBot gerencia a cópia para cada bot. Quando uma skill muda aqui e é atualizada no servidor, todos os bots com acesso recebem a atualização.
+Cada skill é instalada bot a bot, pelo usuário, na linha Skills das configurações do bot. O OpenBot copia a pasta `skills/<nome>/` inteira para `.agents/skills/<nome>/` e `.claude/skills/<nome>/` no workspace do bot e registra a cópia em `.openbot/skills-lock.json`, presa ao commit da instalação. O identificador é `github:<dono>/<repo>@<commit>:skills/<nome>`. Um bot novo começa sem nenhuma skill deste repositório. Falta validar se uma mudança aqui chega às cópias já instaladas.
 
 Regras derivadas:
 
 - `skills/` leva só skills que algum bot realmente usa. Tooling local deste repositório mora em `scripts/` e `docs/`.
-- Toda skill mantém o nome curto original, sem prefixo. Duas skills com o mesmo nome não cabem no servidor.
+- Toda skill mantém o nome curto original, sem prefixo. Duas skills com o mesmo nome não cabem em `skills/`.
 - Toda skill de terceiros fica em inglês e carrega o `LICENSE` da origem mais um `NOTICE.md` com repositório, commit de 40 caracteres, pasta de origem e lista de adaptações.
 - Persona, `AGENTS.md` de bots e skills próprias são escritos em português brasileiro (pt-BR), nunca português de Portugal.
 - A persona (`description`) tem limite de 2000 caracteres. O `AGENTS.md` do bot cresce o quanto precisar, seguindo `writing-for-agents`.
@@ -32,7 +32,7 @@ Regras derivadas:
 
 1. **Entrevista.** Use a skill `grilling` em rodadas (cada pergunta com recomendação) sobre a ficha em `skills/desenho-de-bot/SKILL.md`. Feche com o sim explícito do usuário.
 2. **Skills.** Escolha pelo `catalogo-de-skills` entre as que existem em `skills/`. Para trazer skill nova de terceiros, siga `docs/importar-skill.md`.
-3. **Escrita.** Use `writing-for-agents` para escrever persona, `AGENTS.md`, primeira mensagem e rotinas, respeitando a seção "Onde cada coisa mora" de `desenho-de-bot`.
+3. **Escrita.** Use `writing-for-agents` para escrever persona, `AGENTS.md` e rotinas, respeitando a seção "Onde cada coisa mora" de `desenho-de-bot`.
 4. **Corte.** Use `unslop` (com o apêndice pt-BR de `skills/unslop/SKILL.md`) em regras, rotinas e skills. Na persona, aplique `unslop` só para cortar clichês de IA e gordura, preservando a voz escolhida.
 5. **Conferência.** Rode os comandos abaixo (saída 0 no primeiro e até 2000 no segundo).
 6. **Aprovação.** Mostre os textos prontos ao usuário e espere o sim dele.
