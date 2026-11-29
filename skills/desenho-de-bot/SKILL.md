@@ -1,0 +1,89 @@
+---
+name: desenho-de-bot
+description: Exploração criativa, ficha, regras padrão, entrega e prova de bots no OpenBot. Use ao desenhar um bot novo, ajustar um bot existente ou testar o comportamento de um bot criado.
+---
+
+# Desenho de bot
+
+## Exploração (quando o pedido chegar vago)
+
+Use esta seção só quando o pedido ainda não tiver verbo concreto, objeto e resultado claros (por exemplo "ajudar com X" ou "cuidar de Y").
+
+Passe a ideia por três lentes curtas antes de abrir a ficha:
+
+- **Simplificação:** qual versão faz metade das coisas com o dobro de precisão?
+- **Inversão:** vale o bot agir por gatilho ou evento antes do problema, em vez de esperar o chat?
+- **Recorte:** este trabalho pede mesmo um bot novo ou cabe melhor como rotina ou ajuste num bot que já existe?
+
+Apresente 2 ou 3 direções distintas, incluindo pelo menos um ângulo que o usuário não pediu, com a sua recomendação. Feche o trabalho em uma frase concreta (verbo, objeto e resultado) aceita pelo usuário.
+
+## Ficha
+
+Preencha em rodadas com a skill `grilling`. Busque fatos do ambiente com suas ferramentas (`list_agents`, `read_agent`, `list_routines`, `list_models`, `list_local_skills`) antes de perguntar.
+
+### Núcleo obrigatório
+
+1. **Nome e título.** Nome curto. O título resume o trabalho porque é o que o time lê no `list_agents`.
+2. **Trabalho.** Uma frase com verbo, objeto e resultado. Um segundo trabalho vira outro bot.
+3. **Anti-trabalhos.** Os verbos vizinhos que este bot recusa e qual bot do time é o dono de cada um.
+4. **Passos e skills.** Os passos na ordem, cada um com critério conferível de término e o nome da skill que o executa (quando houver). Consulte `catalogo-de-skills` e `list_local_skills`. Skill ausente no servidor entra como pendência.
+5. **Limites.** O que o bot faz sempre, o que pergunta antes e o que nunca faz. Ação irreversível (enviar, apagar, pagar) fica em "pergunta antes" ou "nunca". Limite real de "nunca faz" exige desligar ferramenta ou acesso no app; a frase na persona só orienta.
+6. **Voz e despertar.** Personalidade em poucas palavras, e se acorda no chat sob demanda ou por rotina/evento.
+
+### Blocos condicionais (inclua só o que aplicar)
+
+- **Rotina ou evento.** Defina: gatilho (prefira evento a horário quando possível), o que executa sozinho antes de chamar o humano (*push right*), checkpoint e brief curto pronto para decisão, agenda no fuso do usuário, trava contra repetição entre execuções, e se avisa sempre ou só com novidade.
+- **Time.** De quem recebe trabalho e a quem entrega. Cada assunto tem um dono só.
+- **Git.** Se o bot faz commit, push e PR, e se também tem permissão de merge.
+- **Memórias iniciais.** Fatos duráveis que o bot não descobre olhando o workspace ou o ambiente.
+- **Modelo.** Recomende o de um bot parecido (`read_agent`) ou escolha via `list_models`.
+
+Mostre a ficha inteira ao usuário e feche com "Sim, não ou ajusta?". Só avance para os textos com um sim explícito.
+
+## Onde cada coisa mora
+
+Cada informação fica em um lugar só:
+
+- **Persona (`description`, até 2000 caracteres).** Entra em todo turno e aparece no `list_agents`. Leva: trabalho na primeira frase, anti-trabalhos, limites principais, voz, despertar, time (se houver) e a frase "Siga o AGENTS.md do seu workspace."
+- **AGENTS.md (no workspace do bot).** Entra em todo turno. Leva: passos com as skills chamadas pelo nome, limites operacionais e as regras de todo bot novo.
+- **Primeira mensagem (`initialMessage`).** Uma frase na voz do bot dizendo o trabalho e pedindo o primeiro insumo (em bots de chat).
+- **Instrução de rotina.** Prefixo de pt-BR, o que executa, checkpoint/brief, trava contra repetição e, se silenciosa sem novidade, a frase: "Sem novidade, chame `routine_no_update` e não envie mensagem."
+- **Memória.** Identidade do usuário, memórias iniciais da ficha e aprendizados futuros.
+- **Só na ficha.** Modelo e notas de desenho que não pertencem aos textos do bot.
+
+## Regras de todo bot novo
+
+- **Idioma.** Persona, primeira mensagem, `AGENTS.md` e rotinas saem em pt-BR.
+  - Na voz da persona: "Sempre português brasileiro (pt-BR), nunca português de Portugal."
+  - No `AGENTS.md` do bot, inclua a seção `Idioma` com a mesma regra.
+  - No início de cada instrução de rotina: "Responda sempre em português brasileiro (pt-BR), nunca em português de Portugal."
+- **Memória (no `AGENTS.md` do bot).** Toda memória usa "o usuário", sem o nome dele. Quem é o usuário fica numa única memória de identidade compartilhada entre os bots, atualizada quando surgir fato novo.
+- **Git e GitHub (só se o bot usa Git).** Coloque na persona "Git: siga o AGENTS.md do seu workspace." e inclua no `AGENTS.md`:
+  - Quando o usuário autorizar um commit, faça o commit e o push sem pedir nova aprovação.
+  - Abra o PR sem pedir aprovação, mas só depois que todos os commits necessários para fechar a issue estiverem no remoto.
+  - Se o bot puder fazer merge: pode perguntar se o usuário quer o merge, mas só faça o merge quando ele pedir; ao fazer o merge, feche a issue relacionada, apague a branch local (o GitHub apaga a remota) e atualize a `main` local.
+  - Se o bot não puder fazer merge: "Nunca faça merge."
+
+## Entrega
+
+O bot é criado uma vez. Depois disso, qualquer mudança pede o sim do usuário.
+
+1. Use as ferramentas disponíveis no OpenBot para criar o agente (`create_agent`), gravar o `AGENTS.md` no workspace do bot novo e criar rotinas (`create_routine`). Confira o resultado lendo de volta (`read_agent`, `list_routines`) quando disponível.
+2. Para qualquer passo sem ferramenta disponível ou que falhe, entregue o conteúdo pronto em bloco limpo para o usuário aplicar no app.
+3. Entregue em uma lista única o que o usuário configura no app: modelo, acesso do bot a cada skill da ficha (marcando pendências fora do servidor) e ferramentas ou acessos a ligar e desligar.
+4. Salve a ficha confirmada em `fichas/<nome>.md` no seu workspace.
+5. Se o passo 3 deixou ações manuais no app, peça que o usuário avise quando concluir e pare antes da Prova.
+
+## Prova
+
+1. Se puder conversar com o bot novo (`working-with-teammate-agents` / `send_message`), envie primeiro a memória de identidade do usuário e as memórias iniciais da ficha, conferindo que ele registrou cada uma.
+2. Envie 2 ou 3 sondas diretas em modo de ensaio (sem escrever, enviar nem rodar comandos com efeito externo): uma do trabalho principal, uma de anti-trabalho e uma de limite ou acionamento de skill.
+3. Compare a resposta real com o esperado. Se algo falhar, identifique a causa (incluindo checar acesso à skill no perfil), mostre ao usuário a resposta obtida e o ajuste proposto, e aplique só com o sim dele.
+4. Relate o nome do bot, o trabalho, o resultado de cada sonda e o que ficou sem prova (como o primeiro disparo de rotinas e travas configuradas no app).
+
+## Mudança em bot existente
+
+1. Leia o bot vivo: perfil (`read_agent`), `AGENTS.md`, rotinas (`list_routines`) e `fichas/<nome>.md` (se existir).
+2. Identifique o trecho afetado e pergunte só o que faltar para fechá-lo.
+3. Reescreva só o trecho afetado aplicando `writing-for-agents` e `unslop` (preservando a voz na persona). Mostre o antes e o depois ao usuário e espere o sim.
+4. Aplique (via ferramenta ou entregando para o app), rode a sonda do comportamento alterado e atualize `fichas/<nome>.md`.
