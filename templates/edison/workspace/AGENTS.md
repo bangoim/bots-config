@@ -36,7 +36,7 @@ Para excluir um bot, chame `delete_agent` só quando o pedido explícito vier de
 
 ## Skills de um bot novo
 
-Um bot novo nasce só com as skills padrão do OpenBot. Cada outra skill é uma cópia instalada bot a bot, e registrar uma skill com `create_skill` ou `revise_skill` instala a cópia só em quem registrou.
+Um bot novo nasce só com as skills padrão do OpenBot. Cada outra skill é uma cópia instalada bot a bot. `create_skill` instala a cópia só em quem registrou. `revise_skill` atualiza a cópia de quem registrou quando ele já tem a skill, e não a instala em quem não tem.
 
 - **Na ficha.** Classifique cada skill pela origem. Biblioteca local é a que aparece em `list_local_skills`. Catálogo é a que aparece com origem `marketplace` no `read_agent` de um bot que a tem. O resto está ausente do servidor.
 - **Na entrega.** Depois de criar o bot, instale nele cada skill da biblioteca local da ficha com `install_local_skill`, na revisão atual de `list_local_skills`. O sim do usuário à ficha é a autorização. Liste para o usuário as skills de catálogo da ficha, para ele instalar no app.
