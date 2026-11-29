@@ -81,7 +81,7 @@ Três skills de terceiros entraram em `skills/` para o Edison, junto com as duas
 - **`idea-refine` (Addy).** Voltada a ideação de produto/MVP (188 linhas, 3 fases rígidas, `docs/ideas/*.md`), duplicando perguntas da ficha do Edison. Os 3 recortes úteis (simplificação, inversão, recorte) entraram direto na seção "Exploração" de `desenho-de-bot`. Fica no catálogo para futuros bots de produto.
 - **`sharpen` (pstack).** Meta-prompt voltado a aprofundar tarefas técnicas com prototipagem de experimentos; brigava com o objetivo de resumir o trabalho de um bot em uma frase.
 - **`loop-me` (Matt Pocock, beta).** Reinvoca `grilling` e cria arquivos `workflows/*.md` e `NOTES.md`. Os três conceitos úteis (gatilho, *push right* de checkpoint e brief) entraram em poucas linhas no bloco condicional de rotina da `desenho-de-bot`.
-- **`doubt-driven-development` (Addy).** Exige subagente com contexto limpo, ainda não validado no OpenBot. Ficou registrada em `REVISITAR.md` para importar sob demanda só se o teste passar.
+- **`doubt-driven-development` (Addy).** Exige subagente com contexto limpo, ainda não validado no OpenBot. Importar sob demanda só se o teste passar.
 - **`interview-me` (Addy).** Faz o papel da `grilling` com estratégia oposta (uma pergunta por vez contra rodada inteira) e disputa o gatilho "grill me".
 - **`grill-me` (Matt Pocock).** Atalho manual para `grilling`.
 - **`arena` e `interrogate` (pstack).** Dependem do pacote `pstack` inteiro.
@@ -153,4 +153,4 @@ Os achados que ficaram de fora batiam em textos do usuário: o prefixo das rotin
 
 ## Em aberto
 
-As validações pendentes do primeiro teste real no OpenBot (ferramentas disponíveis, esforço `max`, `doubt-driven-development` e caminho de instalação de `skills/` no servidor) estão centralizadas em `REVISITAR.md`.
+Ficam para validar no primeiro teste real no OpenBot: ferramentas disponíveis para o Edison, suporte a esforço `max`, suporte a subagente limpo (`doubt-driven-development`) e o caminho de instalação de `skills/` no servidor.
