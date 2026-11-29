@@ -1,0 +1,52 @@
+# bots-config
+
+Templates de bots do OpenBot e as skills instaladas no servidor.
+
+Daqui não há acesso ao OpenBot. Tudo o que depende do ambiente vivo fica registrado em `REVISITAR.md` até o primeiro teste real.
+
+## Mapa do repositório
+
+- `skills/`: apenas skills destinadas ao servidor OpenBot. Nenhum pacote entra inteiro.
+- `skills/desenho-de-bot/SKILL.md`: fluxo de exploração, ficha, regras de todo bot novo, entrega e prova.
+- `skills/catalogo-de-skills/SKILL.md`: tabela de skills por tipo de bot.
+- `templates/edison/`: template do bot Edison (perfil, memórias, rotinas e `workspace/AGENTS.md`).
+- `scripts/conferir-skill.py`: valida limites do OpenBot e trincos de invocação em `skills/`.
+- `scripts/conferir-origem.py`: verifica se o upstream das skills de terceiros mudou desde o commit no `NOTICE.md`.
+- `docs/importar-skill.md`: procedimento para importar, adaptar e atualizar skills de terceiros.
+- `docs/estudo-skills.md`: pesquisa nos repositórios `mattpocock/skills`, `cursor/plugins` (`pstack`) e `addyosmani/agent-skills`.
+- `REVISITAR.md`: pendências e hipóteses a validar no OpenBot.
+
+## Modelo de skills no OpenBot
+
+Cada skill é instalada uma única vez no servidor, a partir de `skills/` neste repositório. O usuário escolhe quais bots têm acesso a cada skill, e o OpenBot gerencia a cópia para cada bot. Quando uma skill muda aqui e é atualizada no servidor, todos os bots com acesso recebem a atualização.
+
+Regras derivadas:
+
+- `skills/` leva só skills que algum bot realmente usa. Tooling local deste repositório mora em `scripts/` e `docs/`.
+- Toda skill mantém o nome curto original, sem prefixo. Duas skills com o mesmo nome não cabem no servidor.
+- Toda skill de terceiros fica em inglês e carrega o `LICENSE` da origem mais um `NOTICE.md` com repositório, commit de 40 caracteres, pasta de origem e lista de adaptações.
+- Persona, `AGENTS.md` de bots e skills próprias são escritos em português brasileiro (pt-BR), nunca português de Portugal.
+- A persona (`description`) tem limite de 2000 caracteres. O `AGENTS.md` do bot cresce o quanto precisar, seguindo `writing-for-agents`.
+- Mostre ao usuário o texto de qualquer regra nova antes de fixá-la.
+
+## Fluxo para criar ou editar um template de bot
+
+1. **Entrevista.** Use a skill `grilling` em rodadas (cada pergunta com recomendação) sobre a ficha em `skills/desenho-de-bot/SKILL.md`. Feche com o sim explícito do usuário.
+2. **Skills.** Escolha pelo `catalogo-de-skills` entre as que existem em `skills/`. Para trazer skill nova de terceiros, siga `docs/importar-skill.md`.
+3. **Escrita.** Use `writing-for-agents` para escrever persona, `AGENTS.md`, primeira mensagem e rotinas, respeitando a seção "Onde cada coisa mora" de `desenho-de-bot`.
+4. **Corte.** Use `unslop` (com o apêndice pt-BR de `skills/unslop/SKILL.md`) em regras, rotinas e skills. Na persona, aplique `unslop` só para cortar clichês de IA e gordura, preservando a voz escolhida.
+5. **Conferência.** Rode os comandos abaixo (saída 0 no primeiro e até 2000 no segundo).
+6. **Aprovação.** Mostre os textos prontos ao usuário e espere o sim dele.
+
+```bash
+python3 -I scripts/conferir-skill.py skills/*/
+python3 -I -c "import json,sys;print(len(json.load(open(sys.argv[1],encoding='utf-8'))['description']))" templates/<bot>/perfil/perfil.json
+```
+
+## Atualizar skills de terceiros
+
+Só a pedido do usuário. Rode o comando abaixo e siga a seção "Atualização" de `docs/importar-skill.md`.
+
+```bash
+python3 -I scripts/conferir-origem.py skills
+```
