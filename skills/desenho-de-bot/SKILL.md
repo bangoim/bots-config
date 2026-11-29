@@ -106,8 +106,9 @@ A resposta a cada `send_message` chega em um turno posterior. Envie, encerre o t
 
 1. Toda mudança no repositório `bots-config` sobe numa branch nova, com PR para o usuário verificar. Nunca escreva direto na `main`, porque ele confere antes de aceitar.
 2. Depois que o usuário aceitar as configurações do bot, adicione o template dele em `templates/`, na mesma branch e no mesmo PR, seguindo o formato dos templates que já existem ali.
-3. O template leva o texto já conferido (com `unslop` e a revisão do Clover), igual ao que está no bot vivo.
-4. Arquivo que mora fora do repositório, como o `REVISITAR.md`, fica fora do PR.
+3. O template leva o perfil, as rotinas, o `AGENTS.md` e o `LEIA-ME.md`. As memórias do bot ficam só no bot, fora do repositório.
+4. O template leva o texto já conferido (com `unslop` e a revisão do Clover), igual ao que está no bot vivo.
+5. Arquivo que mora fora do repositório, como o `REVISITAR.md`, fica fora do PR.
 
 ## Mudança em bot existente
 
