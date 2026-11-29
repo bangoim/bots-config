@@ -73,13 +73,13 @@ O bot é criado uma vez. Depois disso, qualquer mudança pede o sim do usuário.
 3. Crie cada rotina com `create_routine`, o `agentId` do bot e `active: false`.
 4. Leia de volta com `read_agent` e `list_routines` e compare com a ficha: perfil, modelo, skills, rotinas, acesso e servidores MCP. O bot herda de quem o cria o acesso, o Computer Use, os servidores MCP e a seção da barra lateral.
 5. Para qualquer passo que falhe, entregue o conteúdo pronto em bloco limpo para o usuário aplicar no app.
-6. Entregue em uma lista única o que só o usuário faz no app: instalar skills de repositório, ampliar acesso, ligar Computer Use, tirar servidores MCP herdados que o bot não usa e ligar ou desligar ferramentas.
+6. Entregue em uma lista única o que só o usuário faz no app: instalar skills do catálogo do OpenBot, escolher Ask first ou ampliar o acesso, ligar Computer Use, tirar o bot dos servidores MCP herdados que ele não usa e ligar ou desligar ferramentas. O servidor `github` é embutido e não sai de um bot só.
 7. Salve a ficha confirmada em `fichas/<nome>.md` no seu workspace.
 8. Se o passo 6 deixou ações manuais no app, peça que o usuário avise quando concluir e pare antes da Prova.
 
 ## Prova
 
-A resposta a cada `send_message` chega em um turno posterior. Envie, encerre o turno e avalie quando a resposta chegar.
+A resposta a cada `send_message` chega em um turno posterior. Envie, encerre o turno e avalie quando a resposta chegar. Uma mensagem enviada enquanto o bot trabalha entra no turno em andamento. Para cada sonda rodar em turno próprio, espere a resposta da anterior.
 
 1. Envie a memória de identidade do usuário e as memórias iniciais da ficha, com o texto exato, pedindo a gravação de cada uma. O bot nasce sem memória, e cada memória só é gravada quando o turno dele fecha. Depois da resposta dele, peça em outra mensagem a conferência com `search_memories`.
 2. Envie 2 ou 3 sondas diretas em modo de ensaio, sem escrever, enviar nem rodar comandos com efeito externo: uma do trabalho principal, uma de anti-trabalho e uma de limite ou acionamento de skill.
