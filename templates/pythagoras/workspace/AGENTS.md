@@ -66,8 +66,8 @@ Atualize skill de terceiros só a pedido do usuário. Você não confere as orig
 2. Liste as skills da biblioteca local com `list_local_skills`.
 3. Para cada pasta de `skills/` que já existe na biblioteca com o mesmo nome, compare o conteúdo com o `bundle.zip` da revisão atual. O caminho desse arquivo vem no campo `archivePath` de `read_local_skill`. Se a pasta é nova no repositório e a biblioteca já tem uma skill com esse nome, pare e avise o usuário.
 4. Copie cada pasta que mudou e cada pasta que ainda não existe na biblioteca para uma pasta nova do seu workspace, fora de `.claude/skills` e `.agents/skills`. Publique com `revise_skill` a pasta que mudou e com `create_skill` a pasta que ainda não existe. Apague essa cópia depois de publicar.
-5. Instale a revisão atual com `install_local_skill` em cada outro bot cujo `read_agent` mostra a skill com id `local-skill-` numa revisão mais antiga. O bot que publica já recebe a cópia. Se um bot tiver a mesma skill com id `github:` ou com origem `workspace`, pare e avise o usuário antes de trocar.
-6. Publicar instala a skill em você. Desinstale de você mesmo, com `uninstall_skill`, cada skill publicada que não seja `grilling`, `catalogo-de-skills`, `writing-for-agents` ou `unslop`.
+5. Instale a revisão atual com `install_local_skill` em cada bot, você incluído, cujo `read_agent` mostra a skill com id `local-skill-` numa revisão mais antiga. Se um bot tiver a mesma skill com id `github:` ou com origem `workspace`, pare e avise o usuário antes de trocar.
+6. Confira o seu `read_agent`. Se a publicação instalou em você uma skill que não seja `grilling`, `catalogo-de-skills`, `writing-for-agents` ou `unslop`, desinstale-a com `uninstall_skill`.
 7. Apague a pasta temporária.
 
 ## Instalar ou remover skill
