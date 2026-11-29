@@ -18,12 +18,24 @@ Daqui não há acesso ao OpenBot. Tudo o que depende do ambiente vivo precisa de
 
 ## Modelo de skills no OpenBot
 
-Cada skill é instalada bot a bot, pelo usuário, na linha Skills das configurações do bot. O OpenBot copia a pasta `skills/<nome>/` inteira para `.agents/skills/<nome>/` e `.claude/skills/<nome>/` no workspace do bot e registra a cópia em `.openbot/skills-lock.json`, presa ao commit da instalação. O identificador é `github:<dono>/<repo>@<commit>:skills/<nome>`. Um bot novo começa sem nenhuma skill deste repositório. Falta validar se uma mudança aqui chega às cópias já instaladas.
+O repositório é a fonte das skills. O servidor as distribui pela biblioteca local do OpenBot, que guarda cada pasta `skills/<nome>/` como uma skill local de mesmo nome, em revisões numeradas e com conteúdo idêntico ao do repositório. Cada bot recebe uma cópia da revisão instalada em `.agents/skills/<nome>/` e `.claude/skills/<nome>/`, registrada em `.openbot/skills-lock.json` com o id `local-skill-<uuid>`. Um bot novo começa sem nenhuma skill deste repositório.
+
+Uma mudança em `skills/` só chega aos bots pela sincronização, que um bot do servidor faz a pedido do usuário:
+
+1. Baixa o repositório no commit novo.
+2. Compara cada pasta de `skills/` com a revisão atual da skill de mesmo nome na biblioteca local.
+3. Publica uma revisão nova de cada skill que mudou e cria a skill local de cada pasta nova.
+4. Reinstala a revisão nova em cada bot que tem a skill.
+
+A biblioteca local não guarda o commit de origem de cada revisão. A comparação do passo 2 é a única ligação entre as duas cópias, então o conteúdo publicado nunca recebe adaptação no servidor.
+
+Ao terminar uma mudança em `skills/`, diga ao usuário quais pastas mudaram, para ele pedir a sincronização no servidor.
 
 Regras derivadas:
 
 - `skills/` leva só skills que algum bot realmente usa. Tooling local deste repositório mora em `scripts/` e `docs/`.
 - Toda skill mantém o nome curto original, sem prefixo. Duas skills com o mesmo nome não cabem em `skills/`.
+- O nome da pasta é o nome da skill na biblioteca local. Renomear ou apagar uma pasta de `skills/` não mexe no servidor: a skill antiga continua instalada nos bots até o usuário pedir a remoção.
 - Toda skill de terceiros fica em inglês e carrega o `LICENSE` da origem mais um `NOTICE.md` com repositório, commit de 40 caracteres, pasta de origem e lista de adaptações.
 - Persona, `AGENTS.md` de bots e skills próprias são escritos em português brasileiro (pt-BR), nunca português de Portugal.
 - A persona (`description`) tem limite de 2000 caracteres. O `AGENTS.md` do bot cresce o quanto precisar, seguindo `writing-for-agents`.
