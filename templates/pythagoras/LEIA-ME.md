@@ -1,12 +1,12 @@
 # Template do Pythagoras
 
-O Pythagoras cria e mantém as skills do OpenBot. Ele pesquisa três repositórios de referência e entrega cada skill por PR neste repositório. Depois do merge, ele publica a skill na biblioteca local e atualiza os bots que já a têm. Atende sob demanda, sem rotinas agendadas.
+O Pythagoras cria e mantém as skills do OpenBot. Ele pesquisa três repositórios de referência e entrega cada skill por PR neste repositório. Depois do merge, o Shaka publica a skill na biblioteca local, e o Pythagoras instala a skill nova nos bots que o usuário escolher. Atende sob demanda, sem rotinas agendadas.
 
 ## O que tem aqui
 
 - `perfil/perfil.json`: nome, título, persona (`description`), provedor `claude`, modelo `claude-opus-5-5` com esforço `high`, acesso total e `computerUse` desligado.
 - `perfil/rotinas.json`: vazio.
-- `workspace/AGENTS.md`: fontes de pesquisa, distribuição das skills, os seis passos para criar uma skill, atualização de skill de terceiros, sincronização e regras de Git.
+- `workspace/AGENTS.md`: fontes de pesquisa, distribuição das skills, os seis passos para criar uma skill, a skill de terceiros que pede adaptação nova e regras de Git.
 
 ## Skills do Pythagoras
 

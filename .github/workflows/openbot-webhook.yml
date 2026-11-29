@@ -1,0 +1,84 @@
+name: Avisar o OpenBot
+
+# Só push na main
+on:
+  push:
+    branches: [main]
+
+# O job não usa o token do GitHub
+permissions: {}
+
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Enviar evento ao webhook
+        env:
+          # Segredos do repositório (não aparecem no arquivo nem no log)
+          OPENBOT_WEBHOOK_URL: ${{ secrets.OPENBOT_WEBHOOK_URL }}
+          OPENBOT_WEBHOOK_SECRET: ${{ secrets.OPENBOT_WEBHOOK_SECRET }}
+          # Contexto do GitHub por variável de ambiente, nunca dentro do script
+          REPOSITORY: ${{ github.repository }}
+          REF: ${{ github.ref }}
+          SHA: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          set -u
+
+          # Id único por evento
+          delivery_id="${RUN_ID}-${RUN_ATTEMPT}"
+
+          # Corpo montado uma vez; os mesmos bytes são assinados e enviados
+          body_file="$(mktemp)"
+          jq -nc \
+            --arg occurredAt "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --arg repository "$REPOSITORY" \
+            --arg ref "$REF" \
+            --arg after "$SHA" \
+            '{type: "push", occurredAt: $occurredAt, data: {repository: $repository, ref: $ref, after: $after}}' \
+            > "$body_file"
+
+          max_retries=3
+          attempt=0
+          while true; do
+            # Timestamp e assinatura novos a cada tentativa
+            timestamp="$(date +%s)"
+            signature="$(
+              { printf '%s.%s.' "$timestamp" "$delivery_id"; cat "$body_file"; } \
+                | openssl dgst -sha256 -hmac "$OPENBOT_WEBHOOK_SECRET" -hex \
+                | sed 's/^.* //'
+            )"
+
+            # Sem -S e com a saída descartada, nada com a URL vai para o log
+            http_code="$(
+              curl -s -o /dev/null -w '%{http_code}' \
+                -X POST "$OPENBOT_WEBHOOK_URL" \
+                -H 'Content-Type: application/json' \
+                -H "x-openbot-timestamp: ${timestamp}" \
+                -H "x-openbot-delivery-id: ${delivery_id}" \
+                -H "x-openbot-signature: sha256=${signature}" \
+                --data-binary "@${body_file}"
+            )" || http_code="000"
+
+            case "$http_code" in
+              200|202)
+                echo "OpenBot respondeu ${http_code}"
+                exit 0
+                ;;
+              503)
+                if [ "$attempt" -ge "$max_retries" ]; then
+                  echo "Falhou: HTTP ${http_code} após $((attempt + 1)) tentativas"
+                  exit 1
+                fi
+                attempt=$((attempt + 1))
+                echo "HTTP 503, nova tentativa ${attempt} de ${max_retries}"
+                sleep $((attempt * 5))
+                ;;
+              *)
+                echo "Falhou: HTTP ${http_code}"
+                exit 1
+                ;;
+            esac
+          done
