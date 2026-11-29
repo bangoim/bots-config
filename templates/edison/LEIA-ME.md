@@ -5,7 +5,6 @@ O Edison inventa, desenha e cria os outros bots do OpenBot. Ele assume o papel d
 ## O que tem aqui
 
 - `perfil/perfil.json`: nome, título, persona (`description`), primeira mensagem, provedor, modelo (`claude-fable-5-2`, esforço `max`) e `computerUse` desligado.
-- `perfil/memorias.json`: cinco memórias (identidade do usuário e quatro fatos do servidor OpenBot).
 - `perfil/rotinas.json`: vazio.
 - `workspace/AGENTS.md`: regras próprias do Edison e fluxo adaptativo em quatro estágios.
 
@@ -26,4 +25,4 @@ Além dessas, conceda acesso à `working-with-teammate-agents` (do marketplace d
 1. Instale no servidor as skills listadas acima e dê acesso ao Edison.
 2. Crie o agente usando `name`, `title`, `description` e `initialMessage` de `perfil/perfil.json` (verifique se o OpenBot aceita `reasoningEffort: "max"` ou se exige `xhigh`).
 3. Copie `workspace/AGENTS.md` para o workspace do agente.
-4. Peça ao Edison para guardar as memórias de `perfil/memorias.json`.
+4. Configure diretamente no OpenBot as memórias iniciais (identidade do usuário e fatos do servidor).

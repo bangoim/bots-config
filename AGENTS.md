@@ -2,19 +2,18 @@
 
 Templates de bots do OpenBot e as skills instaladas no servidor.
 
-Daqui não há acesso ao OpenBot. Tudo o que depende do ambiente vivo fica registrado em `REVISITAR.md` até o primeiro teste real.
+Daqui não há acesso ao OpenBot. Tudo o que depende do ambiente vivo precisa de validação no primeiro teste real.
 
 ## Mapa do repositório
 
 - `skills/`: apenas skills destinadas ao servidor OpenBot. Nenhum pacote entra inteiro.
 - `skills/desenho-de-bot/SKILL.md`: fluxo de exploração, ficha, regras de todo bot novo, entrega e prova.
 - `skills/catalogo-de-skills/SKILL.md`: tabela de skills por tipo de bot.
-- `templates/edison/`: template do bot Edison (perfil, memórias, rotinas e `workspace/AGENTS.md`).
+- `templates/edison/`: template do bot Edison (perfil, rotinas e `workspace/AGENTS.md`).
 - `scripts/conferir-skill.py`: valida limites do OpenBot e trincos de invocação em `skills/`.
 - `scripts/conferir-origem.py`: verifica se o upstream das skills de terceiros mudou desde o commit no `NOTICE.md`.
 - `docs/importar-skill.md`: procedimento para importar, adaptar e atualizar skills de terceiros.
 - `docs/estudo-skills.md`: pesquisa nos repositórios `mattpocock/skills`, `cursor/plugins` (`pstack`) e `addyosmani/agent-skills`.
-- `REVISITAR.md`: pendências e hipóteses a validar no OpenBot.
 
 ## Modelo de skills no OpenBot
 
