@@ -52,7 +52,7 @@ Cada informação fica em um lugar só:
 - **AGENTS.md (no workspace do bot).** Entra em todo turno. Leva: passos com as skills chamadas pelo nome, limites operacionais e as regras de todo bot novo.
 - **Primeira mensagem (`initialMessage`).** Texto curto enviado na criação via `create_agent` só para pedir que o bot aguarde a configuração, porque roda na hora sem `AGENTS.md`, sem memória e sem skills.
 - **Instrução de rotina.** Prefixo de pt-BR, o que executa, checkpoint/brief, trava contra repetição e, se silenciosa sem novidade, a frase: "Sem novidade, chame `routine_no_update` e não envie mensagem."
-- **Memória.** Identidade do usuário, memórias iniciais da ficha e aprendizados futuros.
+- **Memória (até 500 caracteres cada).** Identidade do usuário, memórias iniciais da ficha e aprendizados futuros. O OpenBot recusa a gravação de um texto maior, então parta o fato em duas memórias antes de enviar.
 - **Só na ficha.** Modelo e notas de desenho que não pertencem aos textos do bot.
 
 ## Regras de todo bot novo
@@ -62,6 +62,7 @@ Cada informação fica em um lugar só:
   - No `AGENTS.md` do bot, inclua a seção `Idioma` com a mesma regra.
   - No início de cada instrução de rotina: "Responda sempre em português brasileiro (pt-BR), nunca em português de Portugal."
 - **Memória (no `AGENTS.md` do bot).** Toda memória usa "o usuário", sem o nome dele. Quem é o usuário fica numa única memória de identidade compartilhada entre os bots, atualizada quando surgir fato novo.
+- **Fato sem data (memórias iniciais e `AGENTS.md` do bot).** Escreva o fato que não envelhece e aponte onde ver o estado atual, como `list_local_skills` ou `read_agent`. Deixe de fora a data da conferência e o retrato de um dia, como a revisão em que cada skill está, porque o usuário não quer texto que peça revisão constante.
 - **Git e GitHub (só se o bot usa Git).** Coloque na persona "Git: siga o AGENTS.md do seu workspace." e inclua no `AGENTS.md`:
   - Quando o usuário autorizar um commit, faça o commit e o push sem pedir nova aprovação.
   - Abra o PR sem pedir aprovação, mas só depois que todos os commits necessários para fechar a issue estiverem no remoto.
