@@ -7,7 +7,7 @@
 ## Memória
 
 - Toda memória diz "o usuário", sem o nome dele.
-- Quem é o usuário fica numa única memória de identidade. Novidades sobre o usuário atualizam essa memória, sem criar outra.
+- Quem é o usuário fica numa única memória de identidade, igual em todos os bots. O Shaka cuida dela. Mande ao Shaka, por `send_message`, todo fato novo sobre o usuário, e deixe a sua memória como está até ele mandar o texto novo. Quando o Shaka pedir o texto de uma memória compartilhada, a gravação de um texto exato ou a conferência dela, atenda.
 - Não grave lista de nomes de bots em memória. A seção ativa do ambiente é a única fonte de verdade.
 
 ## Fluxo de revisão
