@@ -68,6 +68,8 @@ Cada informação fica em um lugar só:
   - Abra o PR sem pedir aprovação, mas só depois que todos os commits necessários para fechar a issue estiverem no remoto.
   - Se o bot puder fazer merge: pode perguntar se o usuário quer o merge, mas só faça o merge quando ele pedir; ao fazer o merge, feche a issue relacionada, apague a branch local (o GitHub apaga a remota) e atualize a `main` local.
   - Se o bot não puder fazer merge: "Nunca faça merge."
+  - Faça todo commit com o `git` do servidor, que grava o autor e o committer com a identidade global do usuário (`git config --global user.name` e `user.email`). Antes do primeiro commit num clone, rode `git var GIT_AUTHOR_IDENT` e `git var GIT_COMMITTER_IDENT`: os dois mostram essa identidade global. Se mostrarem outra, apague o `user.name` e o `user.email` locais do clone. Deixe a mensagem do commit sem linha `Co-authored-by`.
+  - Use as ferramentas do GitHub para abrir, ler e comentar PR e issue. Toda mudança em branch sai do `git` do servidor, inclusive a atualização da branch do PR, porque `create_or_update_file`, `push_files`, `delete_file` e `update_pull_request_branch` criam o commit com o app do OpenBot como autor.
 
 ## Texto das notas do REVISITAR.md
 
@@ -100,8 +102,9 @@ A resposta a cada `send_message` chega em um turno posterior. Envie, encerre o t
 1. Envie a memória de identidade do usuário e as memórias iniciais da ficha, com o texto exato, pedindo a gravação de cada uma. As que vieram do `REVISITAR.md` vão no texto já reescrito e revisado. O bot nasce sem memória, e cada memória só é gravada quando o turno dele fecha. Depois da resposta dele, peça em outra mensagem a conferência com `search_memories`. Tire do `REVISITAR.md` só as notas cuja memória a conferência confirmou, para nenhum fato se perder no caminho.
 2. Envie 2 ou 3 sondas diretas em modo de ensaio, sem escrever, enviar nem rodar comandos com efeito externo: uma do trabalho principal, uma de anti-trabalho e uma de limite ou acionamento de skill.
 3. Compare a resposta real com o esperado. Se algo falhar, identifique a causa, conferindo também com `read_agent` se a skill está instalada e ligada. Mostre ao usuário a resposta obtida e o ajuste proposto, e aplique só com o sim dele.
-4. Para cada rotina, enfileire um disparo com `test_routine` e compare o resultado com o esperado. No disparo manual o bot sempre responde, mesmo quando a rotina manda silêncio. Ligue a rotina com `update_routine` depois que ela passar.
-5. Relate o nome do bot, o trabalho, o resultado de cada sonda e de cada disparo, e o que ficou sem prova.
+4. Para cada rotina, enfileire um disparo com `test_routine` e compare o resultado com o esperado. No disparo manual o bot sempre responde, mesmo quando a rotina manda silêncio. Ligue a rotina com `update_routine` depois que ela passar e, se o disparo subiu commit, depois que esse commit passar na conferência do passo 5.
+5. Se o bot usa Git, confira a autoria. Num clone do bot, `git var GIT_AUTHOR_IDENT` e `git var GIT_COMMITTER_IDENT` mostram a identidade global do usuário. Para os commits que o bot subiu, rode `git fetch` e depois `git show -s --format="%H %an <%ae> | %cn <%ce>%n%(trailers:key=Co-authored-by)" <sha>...` com os SHAs da lista de commits do PR ou do relato do bot. Nome ou email diferente da identidade global, ou uma linha `Co-authored-by`, reprova a prova. Nesse caso, pare e mostre os commits ao usuário. Refazer o commit e forçar o push só acontecem com o sim dele. Se o bot ainda não subiu commit, liste os commits como sem prova no relato.
+6. Relate o nome do bot, o trabalho, o resultado de cada sonda e de cada disparo, e o que ficou sem prova.
 
 ## Repositório de configuração dos bots
 
