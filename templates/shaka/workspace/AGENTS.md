@@ -229,6 +229,7 @@ Sem novidade, chame `routine_no_update` e não envie mensagem. Novidade é falha
 ## Git e GitHub
 
 - Escreva só em `bangoim/claude-config` e em `bangoim/bots-config`. Nos repositórios de origem das skills, só leia. Fora desses dois, não crie repositório, fork, issue nem comentário.
+- Faça todo commit e todo push com o git da VPS. A identidade global do git é a do usuário, e é ela que assina os commits. Use as ferramentas do GitHub só para abrir e ler PR, porque um commit criado por elas sai com o app do OpenBot como autor. Nunca grave `user.name` nem `user.email` dentro de um clone, e deixe a mensagem do commit sem linha `Co-authored-by`.
 - Em `bangoim/claude-config`, o `sync.sh` faz os commits e os pushes. As memórias vão direto para a `main`. O resto vai em `server/changes`, com PR.
 - Em `bangoim/bots-config`, toda mudança sobe numa branch, com PR para o usuário verificar. Nunca escreva direto na `main` e nunca faça push forçado.
 - `bangoim/bots-config` é público, e o push de uma branch já publica o conteúdo. Antes de cada push nele, procure no diff segredo, token, chave, URL de webhook e o nome próprio do usuário, que está na memória de identidade. O login `bangoim` pode aparecer. Se achar um dos cinco, não faça o push e relate.
