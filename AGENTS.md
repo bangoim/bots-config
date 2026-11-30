@@ -12,6 +12,8 @@ Daqui não há acesso ao OpenBot. Tudo o que depende do ambiente vivo precisa de
 - `templates/edison/`: template do bot Edison (perfil, rotinas e `workspace/AGENTS.md`).
 - `templates/clover/`: template do bot Clover (revisor adversarial em modelo Gemini).
 - `templates/pythagoras/`: template do bot Pythagoras (cria e mantém as skills).
+- `templates/shaka/`: template do bot Shaka (mantém em sincronia a config do Claude Code, as skills, os templates e a memória compartilhada).
+- `.github/workflows/openbot-webhook.yml`: avisa o OpenBot a cada push na `main`, para o Shaka publicar as skills.
 - `scripts/conferir-skill.py`: valida limites do OpenBot e trincos de invocação em `skills/`.
 - `scripts/conferir-origem.py`: verifica se o upstream das skills de terceiros mudou desde o commit no `NOTICE.md`.
 - `docs/importar-skill.md`: procedimento para importar, adaptar e atualizar skills de terceiros.
@@ -21,7 +23,7 @@ Daqui não há acesso ao OpenBot. Tudo o que depende do ambiente vivo precisa de
 
 O repositório é a fonte das skills. O servidor as distribui pela biblioteca local do OpenBot, que guarda cada pasta `skills/<nome>/` como uma skill local de mesmo nome, em revisões numeradas e com conteúdo idêntico ao do repositório. Cada bot recebe uma cópia da revisão instalada em `.agents/skills/<nome>/` e `.claude/skills/<nome>/`, registrada em `.openbot/skills-lock.json` com o id `local-skill-<uuid>`. Um bot novo começa sem nenhuma skill deste repositório.
 
-Uma mudança em `skills/` só chega aos bots pela sincronização, que um bot do servidor faz a pedido do usuário:
+Uma mudança em `skills/` só chega aos bots pela publicação, que o Shaka faz no servidor quando um push chega à `main`:
 
 1. Baixa o repositório no commit novo.
 2. Compara cada pasta de `skills/` com a revisão atual da skill de mesmo nome na biblioteca local.
@@ -30,7 +32,7 @@ Uma mudança em `skills/` só chega aos bots pela sincronização, que um bot do
 
 A biblioteca local não guarda o commit de origem de cada revisão. A comparação do passo 2 é a única ligação entre as duas cópias, então o conteúdo publicado nunca recebe adaptação no servidor.
 
-Ao terminar uma mudança em `skills/`, diga ao usuário quais pastas mudaram, para ele pedir a sincronização no servidor.
+Ao terminar uma mudança em `skills/`, diga ao usuário quais pastas mudaram. Depois do merge, o Shaka publica sem novo pedido.
 
 Regras derivadas:
 
@@ -58,7 +60,7 @@ python3 -I -c "import json,sys;print(len(json.load(open(sys.argv[1],encoding='ut
 
 ## Atualizar skills de terceiros
 
-Só a pedido do usuário. Rode o comando abaixo e siga a seção "Atualização" de `docs/importar-skill.md`.
+O Shaka roda o comando abaixo toda semana no servidor e avisa o usuário de cada origem que mudou. A atualização segue a seção "Atualização" de `docs/importar-skill.md` e acontece só com o sim do usuário para cada skill.
 
 ```bash
 python3 -I scripts/conferir-origem.py skills
