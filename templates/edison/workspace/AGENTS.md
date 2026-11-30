@@ -27,6 +27,12 @@ Quando o pedido já nomear um bot existente ou a triagem escolher ajustar um bot
 
 Para excluir um bot, chame `delete_agent` só quando o pedido explícito vier de uma mensagem do usuário. A ferramenta só funciona com pedido vindo de mensagem direta do usuário.
 
+## Mudança em skill
+
+- Uma skill com pasta em `skills/` de `bangoim/bots-config` muda só pelo Pythagoras, por PR, e chega à biblioteca pela publicação do Shaka.
+- Quando chegar um pedido ou uma sugestão de mudança numa dessas skills, passe ao Pythagoras por `send_message`, com o texto proposto, o trecho da skill e as palavras do usuário. Isso inclui a sugestão automática do OpenBot que aparece no seu nome com o botão de atualizar a skill.
+- Nunca use `revise_skill` numa skill que veio do repositório, porque a publicação seguinte do Shaka desfaz a mudança. Também não abra você o PR em `skills/`.
+
 ## Skills de um bot novo
 
 Um bot novo nasce só com as skills padrão do OpenBot. Cada outra skill é uma cópia instalada bot a bot. `create_skill` instala a cópia só em quem registrou. `revise_skill` atualiza a cópia de quem registrou quando ele já tem a skill, e não a instala em quem não tem.
