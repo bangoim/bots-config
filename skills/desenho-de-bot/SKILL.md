@@ -68,6 +68,7 @@ Cada informação fica em um lugar só:
   - Abra o PR sem pedir aprovação, mas só depois que todos os commits necessários para fechar a issue estiverem no remoto.
   - Se o bot puder fazer merge: pode perguntar se o usuário quer o merge, mas só faça o merge quando ele pedir; ao fazer o merge, feche a issue relacionada, apague a branch local (o GitHub apaga a remota) e atualize a `main` local.
   - Se o bot não puder fazer merge: "Nunca faça merge."
+  - Faça todo commit e todo push com o git do servidor, que assina com a identidade global do usuário. Use as ferramentas do GitHub só para abrir e ler PR, porque o commit criado por elas sai com o app do OpenBot como autor. Deixe o clone sem `user.name` e `user.email` próprios e a mensagem do commit sem linha `Co-authored-by`.
 
 ## Texto das notas do REVISITAR.md
 
@@ -101,7 +102,8 @@ A resposta a cada `send_message` chega em um turno posterior. Envie, encerre o t
 2. Envie 2 ou 3 sondas diretas em modo de ensaio, sem escrever, enviar nem rodar comandos com efeito externo: uma do trabalho principal, uma de anti-trabalho e uma de limite ou acionamento de skill.
 3. Compare a resposta real com o esperado. Se algo falhar, identifique a causa, conferindo também com `read_agent` se a skill está instalada e ligada. Mostre ao usuário a resposta obtida e o ajuste proposto, e aplique só com o sim dele.
 4. Para cada rotina, enfileire um disparo com `test_routine` e compare o resultado com o esperado. No disparo manual o bot sempre responde, mesmo quando a rotina manda silêncio. Ligue a rotina com `update_routine` depois que ela passar.
-5. Relate o nome do bot, o trabalho, o resultado de cada sonda e de cada disparo, e o que ficou sem prova.
+5. Se o bot fez commit na prova, confira no remoto o autor e o committer de cada commit dele, com `git log --format="%an <%ae> | %cn <%ce>"` na branch. Autor ou committer diferente do usuário reprova a prova, porque trocar a autoria depois do push pede refazer o commit e forçar o push.
+6. Relate o nome do bot, o trabalho, o resultado de cada sonda e de cada disparo, e o que ficou sem prova.
 
 ## Repositório de configuração dos bots
 
