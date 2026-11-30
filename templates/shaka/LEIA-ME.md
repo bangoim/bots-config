@@ -21,6 +21,8 @@ Do catálogo do OpenBot, instalada pelo usuário na linha Skills das configuraç
 ## O que o Shaka precisa fora do perfil
 
 - **Clone do `bangoim/claude-config`** em `/var/lib/openbot/OpenBot/Shared/claude-config`, com o `~/.claude` do servidor ligado a ele pelo `sync.sh`.
+- **Chaves de deploy** em `~/.ssh/`, uma por repositório e com escrita só nele: `claude_config_deploy` para o `bangoim/claude-config` e `bots_config_deploy` para o `bangoim/bots-config`. O usuário cadastra cada chave em Settings > Deploy keys do repositório.
+- **Identidade do git.** A identidade global do servidor é a do usuário, e nenhum clone guarda identidade própria.
 - **Lista canônica de memórias** em `/var/lib/openbot/OpenBot/Shared/punk-records/memorias-compartilhadas.md`.
 - **Arquivos de estado** em `estado/`, no workspace dele:
   - `publicado.json`: o id, na biblioteca local, de cada pasta de `skills/` já publicada.
